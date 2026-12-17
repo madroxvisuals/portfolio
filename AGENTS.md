@@ -5,13 +5,24 @@
 
 ## Dependencies Used
 - `dotenvx`: For creating encrypted environment Files.
-- `dotenvx/next-env`: For loading environment variables in Next.js.
+- `dotenvx/next-env`: Installed but not wired in (no `@next/env` override; it never took effect and was removed). Env vars are loaded by calling `config()` from `@dotenvx/dotenvx` in `src/api.service.ts`.
 - `axios`: For making HTTP requests.
 - `motion`: For animations and transitions.
 - `resend`: 3rd party package to send emails.
 - `sooner`: Package to show toast messages.
+- `react-icons`: Icon sets for social/brand logos (Lucide v1 has no brand icons). The footer contact row uses the Font Awesome 6 set (`react-icons/fa6`).
 
 rest package are all default part of a Next.js Project (next, react, react-dom, typescript, etc.)
+
+## Versions & Upgrade Notes
+- Package manager: npm (`package-lock.json`). Don't create another lockfile.
+- `next` and `eslint-config-next` are pinned exactly to the same version (16.5.3); `react`/`react-dom` pinned exactly (19.3.1).
+- `typescript` stays `~6.0.x`: `eslint-config-next`/`typescript-eslint` require `<6.1.0`, so TypeScript 7 is blocked.
+- `eslint` stays on `^9`: `eslint-plugin-react`, `eslint-plugin-import` and `eslint-plugin-jsx-a11y` (bundled by `eslint-config-next`) don't support ESLint 10 yet.
+- `@types/node` stays `^20` to match the oldest supported Node (Next 16 needs Node >= 20.9).
+- `motion` is on v15: SVG values animate as inline styles, and `opacity: 0` on mount renders as 0.001.
+- `next/image`: use `preload` instead of the deprecated `priority` prop.
+- `new Resend()` throws at module load without `RESEND_API_KEY`, so `next build` fails if `.env` is missing.
 
 ## Folder Structure
 ```
@@ -39,7 +50,8 @@ src/
 │   │    ├── Footer
 │   │    │   ├── _components
 │   │    │   │   ├── Field.tsx
-│   │    │   │   └── Magnetic.tsx
+│   │    │   │   ├── Magnetic.tsx
+│   │    │   │   └── SocialRow.tsx
 │   │    │   └── Footer.tsx
 │   │    │
 │   │    ├── Testimonials
@@ -95,3 +107,21 @@ AGENTS.md
 ## Import Statements Rules
 - Type definitions are always imported with `type` keyword after the import, so during build those modules are not used in js.
 - Import statements are ordered in order of the lengths of each statement.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

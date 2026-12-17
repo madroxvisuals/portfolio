@@ -8,12 +8,11 @@ import { toast, Toaster } from "sonner";
 import { MoveRight } from 'lucide-react';
 import axios, { AxiosResponse } from "axios";
 import Field from "@/app/_sections/Footer/_components/Field";
-import Magnetic from "@/app/_sections/Footer/_components/Magnetic";
+import SocialRow from "@/app/_sections/Footer/_components/SocialRow";
 import { RESOURCE_PATHS, TOAST_MSG } from "@/constants/app.constants";
 import { CONTACT_FORM_FIELDS, ContactFormState } from "@/types/app.types";
 import {
     AURA_STYLE,
-    contactRowMotion,
     EASE_OUT,
     GOLD_DOT_STYLE,
     HEADLINE_STYLE,
@@ -103,37 +102,7 @@ export default function Footer() {
                 </motion.h2>
 
                 {/* Contact row */}
-                <motion.div
-                    {...contactRowMotion}
-                    className="mt-14 flex items-center justify-center flex-wrap gap-4 sm:gap-6 font-med text-white/80"
-                    data-testid="cta-contact-row"
-                >
-                    <Magnetic
-                        href="mailto:madroxvisuals@gmail.com"
-                        className="text-sm sm:text-base hover:text-(--madrox-gold)"
-                        data-testid="cta-email"
-                    >
-                        madroxvisuals@gmail.com
-                    </Magnetic>
-                    <span className="text-white/25">|</span>
-                    <Magnetic
-                        href="tel:+919034428355"
-                        className="text-sm sm:text-base hover:text-(--madrox-gold)"
-                        data-testid="cta-phone"
-                    >
-                        +91 9034428355
-                    </Magnetic>
-                    <span className="text-white/25">|</span>
-                    <Magnetic
-                        href="https://instagram.com/madrox.visuals"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm sm:text-base hover:text-(--madrox-gold)"
-                        data-testid="cta-instagram"
-                    >
-                        Instagram : @madrox.visuals
-                    </Magnetic>
-                </motion.div>
+                <SocialRow className="mt-14" />
 
                 {/* Contact form */}
                 <motion.form

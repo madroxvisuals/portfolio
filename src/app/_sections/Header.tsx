@@ -56,7 +56,7 @@ export default function Header() {
                             alt="Madrox Logo"
                             width={50}
                             height={50}
-                            priority
+                            preload
                         />
                         <span
                             className="font-bold-h text-white text-[11px] sm:text-xs"
