@@ -10,6 +10,7 @@ import {
 } from "react-icons/fa6";
 
 export const CONTACT_PHONE = "919034428355";
+export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE}`;
 export const CONTACT_EMAIL = "madroxvisuals@gmail.com";
 export const INSTAGRAM_HANDLE = "madrox.visuals";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/madrox-visuals";
@@ -32,7 +33,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: "WhatsApp",
-    href: `https://wa.me/${CONTACT_PHONE}`,
+    href: WHATSAPP_URL,
     Icon: FaWhatsapp,
     testId: "cta-whatsapp",
     external: true,

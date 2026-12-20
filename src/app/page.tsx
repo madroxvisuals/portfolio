@@ -7,12 +7,12 @@ import About from "@/app/_sections/About/About";
 import HowWeWork from "@/app/_sections/HowWeWork";
 import Footer from "@/app/_sections/Footer/Footer";
 import WhyChooseUs from "@/app/_sections/WhyChooseUs";
+import FloatingWhatsapp from "@/app/_sections/FloatingWhatsapp";
 import Testimonials from "@/app/_sections/Testimonials/Testimonials";
 import BrandSnapshots from "@/app/_sections/BrandSnapshots/BrandSnapshots";
 
 const FeaturedProjects = dynamic(
-  () => import("@/app/_sections/FeaturedProjects/FeaturedProjects"),
-  { ssr: true }
+  () => import("@/app/_sections/FeaturedProjects/FeaturedProjects")
 );
 
 export default function Home() {
@@ -31,6 +31,7 @@ export default function Home() {
               <Testimonials />
               <Footer />
           </main>
+          <FloatingWhatsapp />
       </div>
   );
 }

@@ -59,6 +59,7 @@ src/
 │   │    │   │   └── Stars.tsx
 │   │    │   └── Testimonials.tsx
 │   │    │
+│   │    ├── FloatingWhatsapp.tsx
 │   │    ├── Header.tsx
 │   │    ├── Hero.tsx
 │   │    ├── HowWeWork.tsx
