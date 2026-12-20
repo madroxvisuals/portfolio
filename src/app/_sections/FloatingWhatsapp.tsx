@@ -35,7 +35,7 @@ export default function FloatingWhatsapp() {
                         exit={{ opacity: 0, scale: 0.6 }}
                         whileHover={{ scale: 1.08 }}
                         transition={{ duration: 0.25 }}
-                        className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-40 flex items-center justify-center w-14 h-14 rounded-full border border-(--madrox-gold)/60 bg-(--madrox-black)/80 backdrop-blur-lg text-(--madrox-gold) shadow-[0_0_24px_var(--madrox-gold-glow)] transition-colors duration-300 hover:bg-(--madrox-gold) hover:text-(--madrox-black) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--madrox-gold)"
                     >
                         <FaWhatsapp size={30} aria-hidden="true" />
                     </motion.a>
