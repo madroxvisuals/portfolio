@@ -12,9 +12,10 @@ import {
 export const CONTACT_PHONE = "919034428355";
 export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE}`;
 export const CONTACT_EMAIL = "madroxvisuals@gmail.com";
-export const INSTAGRAM_HANDLE = "madrox.visuals";
+export const INSTAGRAM_HANDLE = "https://instagram.com/madrox.visuals";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/madrox-visuals";
-export const FACEBOOK_URL = "https://www.facebook.com/people/Madrox-Visuals";
+export const FACEBOOK_URL =
+  "https://www.facebook.com/people/Madrox-Visuals/61593803070337/";
 
 export interface SocialLink {
   label: string;
@@ -46,7 +47,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: "Instagram",
-    href: `https://instagram.com/${INSTAGRAM_HANDLE}`,
+    href: `${INSTAGRAM_HANDLE}`,
     Icon: FaInstagram,
     testId: "cta-instagram",
     external: true,
@@ -123,4 +124,3 @@ export const inputStyle: React.CSSProperties = {
   padding: "12px 14px",
   outline: "none",
 };
-
