@@ -364,7 +364,8 @@ html.lenis body {
 }
 
 .offers-dialog .offers-continue:focus-visible {
-    outline-color: var(--offers-cream);
+    outline-color: var(--offers-crimson);
+    box-shadow: 0 0 0 7px var(--offers-cream);
 }
 
 .offers-dialog .offers-close:focus-visible,
@@ -391,64 +392,89 @@ html:has(.offers-dialog[open]) {
     scrollbar-gutter: stable;
 }
 
-/* Cover artwork: positions are in cqw/cqh, so it follows the size of the dialog */
+/* Offers cover: sizes are in cqw/cqh, so it follows the size of the dialog */
 .offers-cover {
     container-type: size;
-    background: linear-gradient(90deg, #580111, #6b0115);
 }
 
-.offers-cover-headline,
-.offers-cover-hands {
+/* Laptops: the whole image, with the button in the empty space between its two lines of small print.
+   On short screens it sits to the right, and the background continues its left edge. */
+.offers-cover-layout {
+    --art-width: min(100cqw, 149.88cqh);
+    --art-height: calc(var(--art-width) / 1.4988);
+    height: 100%;
+    background: linear-gradient(#56030c, #5b030e 45%, #60030e 70%, #53000b);
+}
+
+.offers-cover-art {
     position: absolute;
-    height: auto;
-    max-width: none;
-}
-
-.offers-cover-headline {
-    top: 0;
-    left: 0;
-    width: min(100cqw, 150cqh);
-    mask-image: linear-gradient(#000 48.3%, transparent 50%), linear-gradient(90deg, #000 85%, transparent);
-    mask-composite: intersect;
-}
-
-.offers-cover-hands {
     right: 0;
     bottom: 0;
-    width: min(100cqw, 150cqh);
-    mask-image: linear-gradient(transparent 48.5%, #000 53%), linear-gradient(90deg, transparent 28%, #000 38%);
-    mask-composite: intersect;
+    width: var(--art-width);
+    max-width: none;
+    height: auto;
 }
 
-.offers-cover-action {
+.offers-cover-details {
+    display: none;
+}
+
+.offers-continue {
     position: absolute;
-    left: 6.6cqw;
-    bottom: 5cqh;
-    width: 32cqw;
+    left: calc(100cqw - var(--art-width) * 0.933);
+    bottom: calc(var(--art-height) * 0.155);
+    width: calc(var(--art-width) * 0.3);
 }
 
-/* Phones and tablets: headline on top, button in the middle, hands at the bottom */
-@container (max-aspect-ratio: 11 / 10) {
-    .offers-cover-headline {
-        top: 2cqh;
-        left: 50%;
-        width: min(140cqw, 110cqh);
-        /* The headline's own centre is at 47% of the artwork. */
-        transform: translateX(-47%);
-        mask-image: linear-gradient(#000 48.3%, transparent 50%), linear-gradient(90deg, transparent, #000 12%, #000 85%, transparent);
+/* Phones and tablets: the whole image on top, and the space below it as a panel */
+@container (max-aspect-ratio: 14 / 10) {
+    .offers-cover-layout {
+        display: flex;
+        flex-direction: column;
+        background: var(--offers-paper);
     }
 
-    .offers-cover-hands {
-        width: min(175cqw, 145cqh);
+    .offers-cover-art {
+        position: static;
+        width: 100%;
     }
 
-    .offers-cover-action {
-        top: 41cqh;
-        bottom: auto;
-        left: 50%;
-        width: min(72cqw, 22rem);
-        transform: translateX(-50%);
+    .offers-cover-panel {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.75rem, 4cqh, 2rem);
+        padding: 0.75rem 1.25rem;
         text-align: center;
+    }
+
+    .offers-cover-details {
+        display: block;
+    }
+
+    .offers-continue {
+        position: static;
+        width: min(100%, 22rem);
+    }
+}
+
+/* Nearly square, so there is only a low strip below the image */
+@container (min-aspect-ratio: 9 / 10) and (max-aspect-ratio: 14 / 10) {
+    .offers-cover-panel {
+        flex-direction: row;
+        justify-content: space-between;
+        padding-inline: 2rem;
+        text-align: left;
+    }
+
+    .offers-cover-services {
+        display: none;
+    }
+
+    .offers-continue {
+        width: 16rem;
     }
 }
 

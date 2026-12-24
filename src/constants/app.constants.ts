@@ -1,3 +1,4 @@
+import offerCover from "../../public/offer_cover.png";
 import { GallerySection, Post } from "@/types/featuredProjects.types";
 
 export const TOAST_MSG = {
@@ -22,7 +23,8 @@ export const RESOURCE_PATHS = {
   logo_with_text: "/logo_with_text.png",
 
   // Offers dialog
-  offer_front: "/offer_cover.png",
+  // Imported, so its URL changes with its content and a replaced file is never served from an old cache.
+  offer_front: offerCover,
   offer_seal: "/img/offer_seal.png",
 
   // Graphics Posts Images
