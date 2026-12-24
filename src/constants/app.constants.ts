@@ -22,6 +22,9 @@ export const RESOURCE_PATHS = {
     logo_without_text: "/logo.png",
     logo_with_text: "/logo_with_text.png",
 
+    // Offers dialog
+    offer_seal: "/img/offer_seal.png",
+
     // Graphics Posts Images
     cadillac: "/img/graphics_design/cadillac_deville_commercial.jpg",
     cartier: "/img/graphics_design/cartier_ad_campaign.jpg",

@@ -338,6 +338,67 @@ html.lenis body {
     goldPulse 3s ease-in-out infinite;
 }
 
+/* Offers dialog — uses the New Year flyer's palette instead of the site's black and gold */
+.offers-dialog {
+    --offers-crimson: #8a0014;
+    --offers-ink: #4a0006;
+    --offers-paper: #fffdf7;
+    --offers-cream: #fdf3a4;
+}
+
+.offers-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.offers-dialog[open] {
+    animation: offersIn 450ms var(--ease-brand);
+}
+
+.offers-dialog[open]::backdrop {
+    animation: offersBackdropIn 300ms ease-out;
+}
+
+.offers-dialog :focus-visible {
+    outline: 2px solid var(--offers-crimson);
+    outline-offset: 3px;
+}
+
+.offers-dialog header :focus-visible {
+    outline-color: var(--offers-cream);
+    outline-offset: -4px;
+}
+
+.offers-dialog #offers-title:focus-visible {
+    outline: none;
+}
+
+.offers-dialog .offers-tab[aria-selected="true"]:focus-visible {
+    outline-color: var(--offers-crimson);
+}
+
+.font-offers {
+    font-family: var(--font-offers), Georgia, serif;
+    font-weight: 400;
+}
+
+html:has(.offers-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+@keyframes offersIn {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+}
+
+@keyframes offersBackdropIn {
+    from {
+        opacity: 0;
+    }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *,

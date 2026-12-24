@@ -47,6 +47,13 @@ src/
 │   │    │   │   └── ProjectCard.tsx
 │   │    │   └── FeaturedProjects.tsx
 │   │    │
+│   │    ├── FloatingActions
+│   │    │   ├── _components
+│   │    │   │   ├── OfferCard.tsx
+│   │    │   │   ├── OffersButton.tsx
+│   │    │   │   └── OffersDialog.tsx
+│   │    │   └── FloatingActions.tsx
+│   │    │
 │   │    ├── Footer
 │   │    │   ├── _components
 │   │    │   │   ├── Field.tsx
@@ -59,7 +66,6 @@ src/
 │   │    │   │   └── Stars.tsx
 │   │    │   └── Testimonials.tsx
 │   │    │
-│   │    ├── FloatingWhatsapp.tsx
 │   │    ├── Header.tsx
 │   │    ├── Hero.tsx
 │   │    ├── HowWeWork.tsx
@@ -82,12 +88,14 @@ src/
 │   ├── brandSnapshots.constants.ts
 │   ├── footer.constants.ts
 │   ├── howWeWork.constants.ts
+│   ├── offers.constants.ts
 │   ├── testimonials.constants.ts
 │   └── whyChooseUs.constants.ts
 │
 ├── types/
 │   ├── app.types.ts
 │   ├── featuredProjects.types.ts
+│   ├── offers.types.ts
 │   └── testimonials.types.ts
 │
 ├── api.service.ts
@@ -104,6 +112,10 @@ AGENTS.md
 - The props for a component are always kept within the same component.tsx file.
 - If there are too many constants for a component/page, we create a separate *.constants.ts file.
 - If there are too many types for a component/page, we create a separate *.types.ts file.
+
+## Offers Dialog
+- Packages, prices and dates live in `src/constants/offers.constants.ts`. The dates are display text only: nothing hides the offers when the campaign ends.
+- It opens by itself on every page load (effect in `FloatingActions.tsx`).
 
 ## Import Statements Rules
 - Type definitions are always imported with `type` keyword after the import, so during build those modules are not used in js.
