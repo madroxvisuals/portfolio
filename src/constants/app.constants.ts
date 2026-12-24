@@ -22,7 +22,7 @@ export const RESOURCE_PATHS = {
   logo_with_text: "/logo_with_text.png",
 
   // Offers dialog
-  offer_front: "/offer_cover.webp",
+  offer_front: "/offer_cover.png",
   offer_seal: "/img/offer_seal.png",
 
   // Graphics Posts Images
