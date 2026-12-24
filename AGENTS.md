@@ -51,7 +51,10 @@ src/
 │   │    │   ├── _components
 │   │    │   │   ├── OfferCard.tsx
 │   │    │   │   ├── OffersButton.tsx
-│   │    │   │   └── OffersDialog.tsx
+│   │    │   │   ├── OffersCover.tsx
+│   │    │   │   ├── OffersDialog.tsx
+│   │    │   │   ├── OffersTabs.tsx
+│   │    │   │   └── SantaHat.tsx
 │   │    │   └── FloatingActions.tsx
 │   │    │
 │   │    ├── Footer
@@ -115,7 +118,9 @@ AGENTS.md
 
 ## Offers Dialog
 - Packages, prices and dates live in `src/constants/offers.constants.ts`. The dates are display text only: nothing hides the offers when the campaign ends.
-- It opens by itself on every page load (effect in `FloatingActions.tsx`).
+- It opens by itself 2 seconds after every page load (`OFFERS_AUTO_OPEN_DELAY_MS`, effect in `FloatingActions.tsx`).
+- Every opening starts from the cover (`public/offer_cover.png`); its Continue button leads to the tabs. The cover is laid over the hidden tabs, so both always have the same size. The image is used twice, masked to its headline and to the hands (`.offers-cover-*` in `globals.css`), so check those masks when the image changes.
+- "Claim this offer" fills in the subject and message of the footer's contact form, found by the ids in `CONTACT_FORM_FIELDS`.
 
 ## Import Statements Rules
 - Type definitions are always imported with `type` keyword after the import, so during build those modules are not used in js.

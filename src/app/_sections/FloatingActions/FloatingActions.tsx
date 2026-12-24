@@ -4,6 +4,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { useEffect, useRef, useState } from "react";
 import { WHATSAPP_URL } from "@/constants/footer.constants";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { OFFERS_AUTO_OPEN_DELAY_MS } from "@/constants/offers.constants";
 import OffersButton from "@/app/_sections/FloatingActions/_components/OffersButton";
 import OffersDialog from "@/app/_sections/FloatingActions/_components/OffersDialog";
 
@@ -12,7 +13,11 @@ export default function FloatingActions() {
     const [visible, setVisible] = useState(false);
     const offersRef = useRef<HTMLDialogElement>(null);
 
+    const autoOpenTimerRef = useRef<number>(undefined);
+
     const openOffers = () => {
+        // The visitor got here first, so don't open it on them again.
+        window.clearTimeout(autoOpenTimerRef.current);
         if (!offersRef.current?.open) offersRef.current?.showModal();
     };
 
@@ -26,10 +31,13 @@ export default function FloatingActions() {
         return () => observer.disconnect();
     }, []);
 
-    // Show the offers by themselves every time the page loads.
+    // Show the offers by themselves shortly after every page load.
     useEffect(() => {
-        const dialog = offersRef.current;
-        if (dialog && !dialog.open) dialog.showModal();
+        autoOpenTimerRef.current = window.setTimeout(() => {
+            const dialog = offersRef.current;
+            if (dialog && !dialog.open) dialog.showModal();
+        }, OFFERS_AUTO_OPEN_DELAY_MS);
+        return () => window.clearTimeout(autoOpenTimerRef.current);
     }, []);
 
     return (

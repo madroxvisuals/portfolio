@@ -355,7 +355,7 @@ html.lenis body {
 }
 
 .offers-dialog[open]::backdrop {
-    animation: offersBackdropIn 300ms ease-out;
+    animation: offersFadeIn 300ms ease-out;
 }
 
 .offers-dialog :focus-visible {
@@ -363,6 +363,11 @@ html.lenis body {
     outline-offset: 3px;
 }
 
+.offers-dialog .offers-continue:focus-visible {
+    outline-color: var(--offers-cream);
+}
+
+.offers-dialog .offers-close:focus-visible,
 .offers-dialog header :focus-visible {
     outline-color: var(--offers-cream);
     outline-offset: -4px;
@@ -386,6 +391,80 @@ html:has(.offers-dialog[open]) {
     scrollbar-gutter: stable;
 }
 
+/* Cover artwork: positions are in cqw/cqh, so it follows the size of the dialog */
+.offers-cover {
+    container-type: size;
+    background: linear-gradient(90deg, #580111, #6b0115);
+}
+
+.offers-cover-headline,
+.offers-cover-hands {
+    position: absolute;
+    height: auto;
+    max-width: none;
+}
+
+.offers-cover-headline {
+    top: 0;
+    left: 0;
+    width: min(100cqw, 150cqh);
+    mask-image: linear-gradient(#000 48.3%, transparent 50%), linear-gradient(90deg, #000 85%, transparent);
+    mask-composite: intersect;
+}
+
+.offers-cover-hands {
+    right: 0;
+    bottom: 0;
+    width: min(100cqw, 150cqh);
+    mask-image: linear-gradient(transparent 48.5%, #000 53%), linear-gradient(90deg, transparent 28%, #000 38%);
+    mask-composite: intersect;
+}
+
+.offers-cover-action {
+    position: absolute;
+    left: 6.6cqw;
+    bottom: 5cqh;
+    width: 32cqw;
+}
+
+/* Phones and tablets: headline on top, button in the middle, hands at the bottom */
+@container (max-aspect-ratio: 11 / 10) {
+    .offers-cover-headline {
+        top: 2cqh;
+        left: 50%;
+        width: min(140cqw, 110cqh);
+        /* The headline's own centre is at 47% of the artwork. */
+        transform: translateX(-47%);
+        mask-image: linear-gradient(#000 48.3%, transparent 50%), linear-gradient(90deg, transparent, #000 12%, #000 85%, transparent);
+    }
+
+    .offers-cover-hands {
+        width: min(175cqw, 145cqh);
+    }
+
+    .offers-cover-action {
+        top: 41cqh;
+        bottom: auto;
+        left: 50%;
+        width: min(72cqw, 22rem);
+        transform: translateX(-50%);
+        text-align: center;
+    }
+}
+
+.offers-continue {
+    background: linear-gradient(100deg, #fff6c2, #f2c94a 50%, #d4941a) 0 0 / 160% 100%;
+    transition: background-position 400ms var(--ease-brand);
+}
+
+.offers-continue:hover {
+    background-position: 100% 0;
+}
+
+.offers-step {
+    animation: offersFadeIn 300ms ease-out;
+}
+
 @keyframes offersIn {
     from {
         opacity: 0;
@@ -393,7 +472,7 @@ html:has(.offers-dialog[open]) {
     }
 }
 
-@keyframes offersBackdropIn {
+@keyframes offersFadeIn {
     from {
         opacity: 0;
     }

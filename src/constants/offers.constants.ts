@@ -1,5 +1,8 @@
 import type { OfferService } from "@/types/offers.types";
 
+// How long after the page loads the offers dialog opens by itself.
+export const OFFERS_AUTO_OPEN_DELAY_MS = 2000;
+
 export const OFFERS_CAMPAIGN = {
   title: "The Creative Sale",
   tagline: "Exclusive New Year offers on creative services",

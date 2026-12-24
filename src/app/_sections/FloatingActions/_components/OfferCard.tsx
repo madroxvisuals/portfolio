@@ -1,16 +1,24 @@
+import { FaWhatsapp } from "react-icons/fa6";
 import type { Offer } from "@/types/offers.types";
 import { WHATSAPP_URL } from "@/constants/footer.constants";
 
 interface OfferCardProps {
     offer: Offer;
     serviceLabel: string;
+    onClaim: (subject: string, message: string) => void;
 }
 
 // Written as on the flyer. Instrument Serif has no ₹ glyph, so the symbol would fall back to another font.
 const formatPrice = (amount: number) => `${amount.toLocaleString("en-IN")}/-`;
 
-export default function OfferCard({ offer, serviceLabel }: OfferCardProps) {
-    const message = `Hi Madrox Visuals, I'd like to claim this New Year offer: ${offer.name} (${serviceLabel}), Rs. ${formatPrice(offer.price)}`;
+export default function OfferCard({ offer, serviceLabel, onClaim }: OfferCardProps) {
+    const message = [
+        "Hi Madrox Visuals, I'd like to claim this New Year offer.",
+        "",
+        `Service: ${serviceLabel}`,
+        `Package: ${offer.name}`,
+        `Price: Rs. ${formatPrice(offer.price)}`,
+    ].join("\n");
     const lists = [
         { title: "What's included", items: offer.included },
         { title: "Exclusive bonus", items: offer.bonus },
@@ -48,15 +56,26 @@ export default function OfferCard({ offer, serviceLabel }: OfferCardProps) {
                 ))}
             </div>
 
-            <a
-                href={`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Claim this offer: ${offer.name}, on WhatsApp`}
-                className="mt-auto block rounded-sm bg-(--offers-ink) px-4 py-3.5 text-center font-bold text-(--offers-cream) transition-colors hover:bg-(--offers-crimson)"
-            >
-                Claim this offer
-            </a>
+            <div className="mt-auto flex gap-2">
+                <button
+                    type="button"
+                    onClick={() => onClaim(`New Year offer: ${offer.name}`, message)}
+                    aria-label={`Claim this offer: ${offer.name}`}
+                    className="flex-1 cursor-pointer rounded-sm bg-(--offers-ink) px-4 py-3.5 text-center font-bold text-(--offers-cream) transition-colors hover:bg-(--offers-crimson)"
+                >
+                    Claim this offer
+                </button>
+                <a
+                    href={`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Claim on WhatsApp"
+                    aria-label={`Claim on WhatsApp: ${offer.name}`}
+                    className="grid w-13 shrink-0 place-items-center rounded-sm border border-(--offers-ink) transition-colors hover:bg-(--offers-ink) hover:text-(--offers-cream)"
+                >
+                    <FaWhatsapp size={24} aria-hidden="true" />
+                </a>
+            </div>
         </article>
     );
 }

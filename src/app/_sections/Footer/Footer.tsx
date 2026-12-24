@@ -122,6 +122,8 @@ export default function Footer() {
                     data-testid="contact-form"
                     style={{
                         marginTop: 70,
+                        // Clears the fixed header when "Claim this offer" scrolls here.
+                        scrollMarginTop: 64,
                         maxWidth: 720,
                         marginLeft: "auto",
                         marginRight: "auto",
