@@ -83,7 +83,9 @@ src/
 │   ├── favicon.ico
 │   ├── globals.css
 │   ├── layout.tsx
-│   └── page.tsx
+│   ├── page.tsx
+│   ├── robots.ts
+│   └── sitemap.ts
 │
 ├── constants/
 │   ├── about.constants.ts
@@ -92,6 +94,8 @@ src/
 │   ├── footer.constants.ts
 │   ├── howWeWork.constants.ts
 │   ├── offers.constants.ts
+│   ├── services.constants.ts
+│   ├── site.constants.ts
 │   ├── testimonials.constants.ts
 │   └── whyChooseUs.constants.ts
 │
@@ -121,6 +125,12 @@ AGENTS.md
 - It opens by itself 2 seconds after every page load (`OFFERS_AUTO_OPEN_DELAY_MS`, effect in `FloatingActions.tsx`).
 - Every opening starts from the cover (`public/offer_cover.png`); its Continue button leads to the tabs. The cover is laid over the hidden tabs, so both always have the same size. The image is imported in `app.constants.ts` (not a path string), so replacing the file is never hidden by the image cache. It is always shown whole. On laptops the button is placed in the image's empty bottom-left space (`.offers-continue` in `globals.css`), so check that when the image changes.
 - "Claim this offer" fills in the subject and message of the footer's contact form, found by the ids in `CONTACT_FORM_FIELDS`.
+
+## SEO
+- Site name, production URL, title and description live in `SITE` (`src/constants/site.constants.ts`). Change `SITE.url` there when the domain changes; the canonical link, `robots.ts`, `sitemap.ts` and the JSON-LD all use it.
+- `SITE.url` must be `madrox-visuals.vercel.app` (or a custom domain), not `portfolio-madrox-visuals.vercel.app`: Vercel serves that one with `x-robots-tag: noindex`.
+- The WebSite + Organization JSON-LD is in `src/app/page.tsx`. Only describe what is visible on the page, and don't add review markup for our own testimonials.
+- Add a `sitemap.ts` entry for every new page.
 
 ## Import Statements Rules
 - Type definitions are always imported with `type` keyword after the import, so during build those modules are not used in js.
