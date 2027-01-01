@@ -3,15 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { RESOURCE_PATHS } from "@/constants/app.constants";
-
-const SERVICES = [
-    { label: "Creative Direction" },
-    { label: "Video Editing" },
-    { label: "Graphics Designing" },
-    { label: "Web Development" },
-    { label: "Social Branding" },
-    { label: "Videography" },
-]as const;
+import { SERVICES } from "@/constants/services.constants";
 
 export default function Services() {
   return (

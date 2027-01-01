@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/constants/site.constants";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,8 +14,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Madrox Visuals",
-  description: "Portfolio of Madrox Visuals showcasing creative works and projects.",
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  // The site is reachable on several Vercel addresses; this names the one to index.
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+  },
 };
 
 export default function RootLayout({
